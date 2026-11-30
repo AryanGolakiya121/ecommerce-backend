@@ -11,6 +11,7 @@ import errorHandler from "./middlewares/error.middleware.js";
 import Joi from "joi";
 import mongoose from "mongoose";
 import { publicRoutes, privateRoutes } from "./routes/index.js";
+import { handleStripeWebhook } from "./controllers/payment.controller.js";
 
 const app = express();
 
@@ -36,6 +37,10 @@ app.use(morgan("dev"));
 app.use(cookieParser());
 
 app.use(globalRateLimiter)
+
+// Stripe webhook
+// Stripe needs the raw body to verify the webhook signatur
+app.post("api/public/payment/webhook", express.raw({ type: "application/json" }), handleStripeWebhook)
 
 // body parser
 app.use(express.json());

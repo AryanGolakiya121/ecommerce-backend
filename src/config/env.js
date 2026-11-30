@@ -67,6 +67,8 @@ const env = {
     smtpMail: value.SMTP_MAIL,
     smtpPassword: value.SMTP_PASSWORD,
     redisUrl: value.REDIS_URL,
+    stripeSecretKey: process.env.STRIPE_SECRET_KEY,
+    stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET,
 }
 
 export default env;
